@@ -1,7 +1,7 @@
 # dicompyler Version 0.4.1 Screenshots: #
 
 ### PET image on Windows 7: ###
-![[images/0.4.1/2dview_pet_win7.png](images/0.4.1/2dview_pet_win7.png)
+![images/0.4.1/2dview_pet_win7.png](images/0.4.1/2dview_pet_win7.png)
 
 # dicompyler Version 0.3 Screenshots: #
 
