@@ -13,7 +13,7 @@ Plugins can be one of the following types:
 
 **New in dicompyler version 0.4.2**:
   * An **import plugin** which is executed from the File -> Import menu. The `'patient.updated.raw_data'` message must be sent by this plugin. _Example: Quick DICOM Import_ which is included with dicompyler.
-  * A **2D View plugin** which is executed from the 2D View _Tools_ Toolbar icon. The plugin performs similarly to an **export menu** plugin but is launched from the 2D View Tools item. _Example: [Measurement Plugin](PluginDevelopmentGuide#2D_View_Plugin_Example)._
+  * A **2D View plugin** which is executed from the 2D View _Tools_ Toolbar icon. The plugin performs similarly to an **export menu** plugin but is launched from the 2D View Tools item. _Example: [Measurement Plugin](#2D-View-Plugin-Example)._
 
 
 ## Plugin Lifecycle ##
@@ -38,7 +38,7 @@ or when using the source distribution, in the _baseplugins_ folder.
 **Note**: As of dicompyler 0.4, if your plugin needs to be separated into multiple files or relies on external resources that you would like to package with your plugin, you may save your plugin within a folder.
 Within this folder, you need to to add an file called _init.py_ in your plugin folder that has the following lines:
 
-```
+```python
 # __init__.py
 
 from modulename import pluginProperties, plugin
@@ -58,7 +58,7 @@ The following is a list of messages and data sent with each message that are **s
 
 | **Message** | **Data** |
 |:------------|:---------|
-| `'patient.updated.raw_data'` | Python dictionary of raw [pydicom](http://code.google.com/p/pydicom/) objects: `rtss`, `rtplan`, `rtdose`, `images`, and `rxdose` |
+| `'patient.updated.raw_data'` | Python dictionary of raw [pydicom](http://www.pydicom.org) objects: `rtss`, `rtplan`, `rtdose`, `images`, and `rxdose` |
 | `'patient.updated.parsed_data'` | Python dictionary of parsed DICOM data: `structures`, `plan`, `doses`, `dvhs`, `images`, `rxdose` and demographic data |
 | `'structures.checked'` | Python dictionary of structures that have been checked, listed by structure id (integer) |
 | `'structures.selected'` | Python dictionary of structure that has been selected with key of `id` |
@@ -73,7 +73,7 @@ The following is a list of messages and data sent with each message that are **s
 
 The dictionary data sent by the `'2dview.updated.image'` message is as follows:
 
-```
+```python
 {'number':self.imagenum,                # slice number
  'z':self.z,                            # slice location
  'window':self.window,                  # current window value
@@ -92,7 +92,7 @@ A simple code example is given below to demonstrate the required elements of a *
 
 ## Notebook Tab Plugin Example ##
 
-```
+```python
 import wx
 from wx.lib.pubsub import Publisher as pub
 
@@ -191,7 +191,7 @@ This **menu item** plugin is a functional plugin that will re-sort images based 
 
 **Note:** For a menu plugin, there is no `pluginLoader` function, but instead there is a `pluginMenu` class method. In a future version of dicompyler, both types of plugins will be modified so that they are more similar to each other.
 
-```
+```python
 import wx
 from wx.lib.pubsub import Publisher as pub
 import os
@@ -262,7 +262,7 @@ This **2D View** plugin allows the user to measure distances on the 2D View. The
 
 Note: For a 2D View plugin, just like a menu plugin, there is no pluginLoader function, but instead there is a pluginMenu class method. There are also two functions that are called when either the image changes or the mouse button is clicked.
 
-```
+```python
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 # distance.py
@@ -405,7 +405,7 @@ Export menu plugins function identically except for the fact that they are locat
 
 The only changes required for an export menu plugin is to add the following lines to your `pluginProperties` dictionary:
 
-```
+```python
 props['plugin_type'] = 'export'
 props['menuname'] = "as XML"
 ```
@@ -420,7 +420,7 @@ Import menu plugins allow data to be imported from various sources. As long as t
 
 The only other changes required for an export menu plugin is to add the following lines to your `pluginProperties` dictionary:
 
-```
+```python
 props['plugin_type'] = 'import'
 props['menuname'] = "DVH Text File..."
 ```
