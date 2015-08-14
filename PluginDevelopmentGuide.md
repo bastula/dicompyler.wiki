@@ -7,9 +7,9 @@ dicompyler is based on a plugin architecture. There are several plugins already 
 ## Types of Plugins ##
 
 Plugins can be one of the following types:
-  * A **notebook tab plugin** which gets loaded as part of the main interface. _Example: [2D View](http://wiki.dicompyler.googlecode.com/hg/images/0.3/2dview_mac.png)_
+  * A **notebook tab plugin** which gets loaded as part of the main interface. _Example: [2D View](images/0.3/2dview_mac.png)_
   * A **menu item plugin** which is executed from the Tools menu. _Example: Dose Scaling_ available from the plugin repository.
-    * An **export menu plugin** is a just a special version of a menu plugin which exports the loaded DICOM data to a particular format or destination. _Example: [Anonymization](http://wiki.dicompyler.googlecode.com/hg/images/0.2/anonymize_mac.png)_
+    * An **export menu plugin** is a just a special version of a menu plugin which exports the loaded DICOM data to a particular format or destination. _Example: [Anonymization](images/0.2/anonymize_mac.png)_
 **New in dicompyler version 0.4.2**:
   * An **import plugin** which is executed from the File -> Import menu. The `'patient.updated.raw_data'` message must be sent by this plugin. _Example: Quick DICOM Import_ which is included with dicompyler.
   * A **2D View plugin** which is executed from the 2D View _Tools_ Toolbar icon. The plugin performs similarly to an **export menu** plugin but is launched from the 2D View Tools item. _Example: [Measurement Plugin](PluginDevelopmentGuide#2D_View_Plugin_Example)._
@@ -182,7 +182,7 @@ By subscribing to the message, a link is created so that `OnUpdatePatient` is ca
 
 ## Screenshot of Example Notebook Tab Plugin ##
 
-![http://wiki.dicompyler.googlecode.com/hg/images/plugin_test.png](http://wiki.dicompyler.googlecode.com/hg/images/plugin_test.png)
+![images/plugin_test.png](images/plugin_test.png)
 
 ## Menu Item Plugin Example ##
 
