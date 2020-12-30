@@ -12,6 +12,7 @@ If you prefer to install from source, you can obtain the source and just install
   * [Python](http://www.python.org) 2.7 or 3.5 or higher
   * [dicompyler-core](https://github.com/dicompyler/dicompyler-core) 0.5.2 or higher
   * [wxPython](http://www.wxpython.org) 4.0.0b2 or above)
+  * [Pillow](https://github.com/python-pillow/Pillow) 4.0 or higher
 
 # Building #
 
