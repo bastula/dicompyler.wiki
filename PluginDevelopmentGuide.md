@@ -48,7 +48,7 @@ where `modulename` is your main plugin module name.
 
 ## pubsub Data Messaging ##
 
-[pubsub](http://pubsub.sourceforge.net/) was chosen as a way for dicompyler to communicate with plugins, which is the basis of its modular architecture.
+[pubsub](https://github.com/schollii/pypubsub) was chosen as a way for dicompyler to communicate with plugins, which is the basis of its modular architecture.
 
 There are different messages that the main program sends when certain events happen. This is known as _message publishing_. A plugin can _subscribe_ to one or many of these messages and receive the requested data. Additionally, if a plugin decides to modify data, it can _publish_ a message for a given topic, and any other plugin (or dicompyler itself) that is subscribed to that particular topic will be notified and will load the modified data.
 
